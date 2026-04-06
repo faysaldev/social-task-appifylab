@@ -4,30 +4,69 @@ A modern, full-stack social media application built with a robust **Next.js** fr
 
 ---
 
-## 🌟 Project Overview
+## 🌟 Project Overviews
 
 This project is a comprehensive social media ecosystem designed for high performance and rich user engagement. From real-time notifications to expiring stories, it covers all the core functionalities of a modern social network.
 
-### What you can do with this project:
+---
 
-- **🔐 Privacy & Security**: Secure registration and login using JWT-based authentication.
-- **📱 Dynamic Feed**: Explore a real-time feed of posts from the community.
-- **✍️ Content Creation**: Create and share posts with text and high-quality images.
-- **📢 Social Sharing**: Share interesting posts from others directly to your own timeline.
-- **❤️ Expressive Reactions**: Interact with content using a variety of reactions (Like, Love, Care, Haha, Angry).
-- **💬 Meaningful Conversations**: Engage in threaded discussions with comments and nested replies.
-- **👥 Friend System**: Build your network by sending, accepting, or rejecting friend requests.
-- **🔔 Real-time Notifications**: Get instant updates via Socket.IO when someone interacts with your content or sends a request.
-- **📸 24-Hour Stories**: Share fleeting moments that automatically disappear after 24 hours.
-- **🔖 Content Bookmarking**: Save your favorite posts to a personal "Saved" collection for quick access.
-- **👤 Profile Personalization**: Customize your profile with a bio, work info, and dynamic profile/cover pictures.
+## ✨ Features List
+
+Based on the [API Documentation](file:///home/faysal/Projects/Tasks/Applifylab/social-task/api-docs.md), the platform supports the following core features:
+
+### 🔐 Authentication
+- **User Registration**: Create a new account with email and password.
+- **Secure Login**: JWT-based authentication with Access and Refresh tokens.
+- **Logout**: Securely terminate user sessions.
+
+### 👤 Profile Management
+- **Detailed Profiles**: View and manage user information, including bio, work, and location.
+- **Media Customization**: Upload and update profile and cover pictures (powered by Cloudinary).
+- **User Discovery**: Search for users by name or email.
+- **Privacy Settings**: Control account visibility and personal information.
+
+### 📝 Post & Feed
+- **Global Feed**: A personalized timeline featuring posts from the community and friends.
+- **Content Creation**: Post updates with text and/or images (up to 10MB).
+- **Social Sharing**: Repost/Share public posts to your own timeline with custom captions.
+- **Post Visibility**: Toggle posts between Public and Private visibility at any time.
+- **Post Deletion**: Full control over removing your own content.
+
+### ❤️ Interactions & Reactions
+- **Expressive Reactions**: React to posts and comments with multiple types: `thumbs_up` 👍, `love` ❤️, `care` 🥰, `haha` 😂, and `angry` 😡.
+- **Threaded Comments**: Add comments to posts for deeper engagement.
+- **Comment Replies**: Reply to specific comments to maintain organized discussions.
+- **Reaction Summaries**: View a breakdown of all reactions on any piece of content.
+
+### 👥 Social Connectivity (Friends)
+- **Friend Requests**: Send, accept, or reject friend requests to build your network.
+- **Friendships Tracking**: Check friendship status (Pending, Accepted, etc.) with any user.
+- **Friends List**: View yours and others' social circles.
+- **Unfriending**: Easily manage and remove connections when needed.
+
+### 🔔 Real-time Notifications
+- **Automated Alerts**: Receive instant notifications for:
+  - New reactions on your content.
+  - New comments and replies.
+  - Friend requests and acceptances.
+  - Social shares of your posts.
+- **Read Management**: Mark individual or all notifications as read.
+- **Unread Count**: Real-time tracking of new notifications.
+
+### 📸 Expiring Stories
+- **Ephemeral Sharing**: Share image-based stories that automatically disappear after **24 hours**.
+- **Viewer Tracking**: See exactly who has viewed your story.
+- **Story Feed**: Watch stories from yourself and your friends, sorted by recency and view status.
+
+### 🔖 Saved Content
+- **Bookmarks**: Save/Unsave any post to your private "Saved" collection for later viewing.
+- **Quick Access**: Easily browse your saved items from a dedicated section.
 
 ---
 
 ## 🛠️ Technology Stack
 
 ### Frontend
-
 - **Framework**: [Next.js](https://nextjs.org/) (App Router)
 - **State Management**: [Redux Toolkit](https://redux-toolkit.js.org/) with RTK Query
 - **Styling**: Vanilla CSS & [Tailwind CSS](https://tailwindcss.com/)
@@ -36,7 +75,6 @@ This project is a comprehensive social media ecosystem designed for high perform
 - **Real-time**: [Socket.io-client](https://socket.io/)
 
 ### Backend
-
 - **Runtime**: [Node.js](https://nodejs.org/)
 - **Framework**: [Express 5](https://expressjs.com/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
@@ -49,29 +87,25 @@ This project is a comprehensive social media ecosystem designed for high perform
 ## 🚀 Getting Started
 
 ### Prerequisites
-
 - Node.js >= 18
 - MongoDB (Running locally or via Atlas)
-- a Cloudinary account for image storage
+- A Cloudinary account for image storage
 
 ### Installation
 
 1. **Clone the repository:**
-
    ```bash
    git clone <repo-url>
    cd social-task
    ```
 
 2. **Install Dependencies:**
-
    ```bash
    pnpm install
    ```
 
 3. **Environment Setup:**
    Create a `.env` file in the root directory and add the following:
-
    ```env
    # Database
    DATABASE_URL=mongodb://localhost:27017/social-task
