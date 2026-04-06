@@ -1,0 +1,36 @@
+# Robots.txt for Kempinski Hotel Dubai
+# https://kempinski.vercel.app
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://kempinski.vercel.app/sitemap.xml
+
+# Disallow admin and API routes
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+
+# Allow all major search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# Crawl-delay for considerate crawling
+User-agent: *
+Crawl-delay: 1

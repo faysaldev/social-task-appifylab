@@ -1,0 +1,53 @@
+{
+  "name": "Kempinski Hotel Dubai",
+  "short_name": "Kempinski Dubai",
+  "description": "Experience unparalleled luxury at Kempinski Hotel Dubai. Europe's oldest luxury hotel group brings timeless elegance and Arabian hospitality.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#d4af37",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/hotel.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/hotel.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["travel", "lifestyle", "business"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Book a Room",
+      "short_name": "Book",
+      "description": "Reserve your luxury accommodation",
+      "url": "/rooms",
+      "icons": [{ "src": "/hotel.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Contact Us",
+      "short_name": "Contact",
+      "description": "Get in touch with our concierge",
+      "url": "/contact",
+      "icons": [{ "src": "/hotel.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Dining",
+      "short_name": "Dine",
+      "description": "Explore our restaurants",
+      "url": "/dining",
+      "icons": [{ "src": "/hotel.svg", "sizes": "96x96" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

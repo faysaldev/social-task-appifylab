@@ -1,0 +1,2681 @@
+@import "tailwindcss";
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (match original HTML)
+   ============================================ */
+:root {
+  --color: #2d3748;
+  --color1: #1a202c;
+  --color2: #312000;
+  --color3: #c4c4c4;
+  --color4: #4a5568;
+  --color5: #1890ff;
+  --color6: #212121;
+  --color7: #666666;
+  --color8: #0acf83;
+  --color9: #e8f4ff;
+  --bg1: #f0f2f5;
+  --bg2: #ffffff;
+  --bg3: #f5f5f5;
+  --bg4: #dfdfdf;
+  --bg5: #112032;
+  --bg6: #232e42;
+  --bcolor1: #f0f2f5;
+  --bcolor2: #e8e8e8;
+  --bcolor3: #f5f5f5;
+  --b-shadow1: 7.5px 20px 7.5px 20px rgba(108, 126, 147, 0.15);
+  --b-shadow2: 7.43px 49.03px 7.5px 49.03px rgba(108, 126, 147, 0.1);
+  --b-shadow3: 7px 42px 7px 42px rgba(108, 126, 147, 0.15);
+  --b-shadow4: 0px 2px 0px 2px rgba(108, 126, 147, 0.15);
+  --b-shadow5: 0px 3px 0px 3px rgba(108, 126, 147, 0.15);
+  --b-shadow6: 0px 4px 0px 4px rgba(108, 126, 147, 0.15);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(108, 126, 147, 0.3);
+  border-radius: 4px;
+}
+
+/* ============================================
+   DROPDOWN SHOW STATES (React-controlled)
+   ============================================ */
+._notification_dropdown.show {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+._profile_dropdown.show,
+._nav_profile_dropdown.show {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(40px) !important;
+}
+
+/* ============================================
+   DARK / LIGHT SHAPE VISIBILITY
+   ============================================ */
+body:not(._dark_wrapper) ._dark_shape {
+  display: none;
+}
+body._dark_wrapper ._shape_img {
+  display: none;
+}
+body._dark_wrapper ._dark_shape {
+  display: block;
+}
+
+/* ============================================
+   FORM CONTROL OVERRIDE (remove bootstrap shadow)
+   ============================================ */
+.form-control:focus {
+  box-shadow: none;
+}
+
+/* ============================================
+   REGISTRATION DARK IMAGE TOGGLE
+   ============================================ */
+._social_registration_right_image_dark {
+  display: none;
+}
+body._dark_wrapper ._social_registration_right_image {
+  display: none;
+}
+body._dark_wrapper ._social_registration_right_image_dark {
+  display: block;
+}
+
+/* ============================================
+   MOBILE STORY / CARD OVERRIDES
+   ============================================ */
+._card_story_img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+._card_story_img1 {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #1890ff;
+}
+
+/* ============================================
+   CUSTOM CONTAINER (navbar only)
+   ============================================ */
+._custom_container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ============================================
+   MOBILE BOTTOM NAVIGATION
+   ============================================ */
+._mobile_navigation_bottom_wrapper {
+  display: none;
+}
+@media (max-width: 991px) {
+  ._mobile_navigation_bottom_wrapper {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: var(--bg2);
+    border-top: 1px solid var(--bcolor2);
+    padding: 8px 0;
+  }
+}
+
+/* ============================================
+   COMMENT SECTION
+   ============================================ */
+._comment_details {
+  background: var(--bg3);
+  border-radius: 0 10px 10px 10px;
+  padding: 12px;
+  margin: 0 0 8px;
+}
+._comment_image {
+  flex: 0 0 40px;
+  margin: 0 8px 0 0;
+}
+._comment_img1 {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+._comment_main {
+  display: flex;
+  margin: 0 0 16px;
+}
+._comment_area {
+  flex: 1;
+}
+._comment_name_title {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--color6);
+  margin: 0 0 4px;
+}
+._comment_status_text {
+  font-size: 13px;
+  color: var(--color7);
+  line-height: 1.5;
+}
+._total_reactions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg2);
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin: 8px 0;
+}
+._total_react {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+._reaction_like svg,
+._reaction_heart svg {
+  width: 16px;
+  height: 16px;
+}
+._total {
+  font-size: 12px;
+  color: var(--color7);
+}
+._comment_reply_list {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+._comment_reply_list li span {
+  font-size: 12px;
+  color: var(--color5);
+  cursor: pointer;
+}
+._comment_reply_list li ._time_link {
+  color: var(--color7);
+}
+._previous_comment {
+  margin: 0 0 12px;
+}
+._previous_comment_txt {
+  border: none;
+  background: transparent;
+  color: var(--color5);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+._timline_comment_main {
+  padding: 8px 24px 16px;
+}
+
+/* ============================================
+   FEED TIMELINE DROPDOWN
+   ============================================ */
+._feed_timeline_dropdown {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: var(--bg2);
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  border-radius: 6px;
+  padding: 12px;
+  width: 220px;
+  z-index: 50;
+  display: none;
+}
+._feed_timeline_dropdown.show {
+  display: block;
+}
+._feed_timeline_dropdown_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+._feed_timeline_dropdown_item {
+  margin: 0 0 8px;
+}
+._feed_timeline_dropdown_link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--color7);
+  transition: color 0.2s;
+}
+._feed_timeline_dropdown_link:hover {
+  color: var(--color5);
+}
+._feed_timeline_dropdown_link span {
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================
+   FEED MOBILE VIEWS
+   ============================================ */
+._feed_inner_ppl_card_mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  ._feed_inner_ppl_card {
+    display: none;
+  }
+  ._feed_inner_ppl_card_mobile {
+    display: block;
+  }
+  ._custom_mobile_none {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575px) {
+  ._custom_none {
+    display: none !important;
+  }
+}
+
+/* ============================================
+   FEED INNER BOTTOM AREA
+   ============================================ */
+._feed_inner_text_area_bottom_mobile {
+  display: none;
+}
+@media (max-width: 575px) {
+  ._feed_inner_text_area_bottom {
+    display: none !important;
+  }
+  ._feed_inner_text_area_bottom_mobile {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background: rgba(24, 144, 255, 0.05);
+    border-radius: 0 0 6px 6px;
+    height: 64px;
+    margin: 10px 0 0;
+    justify-content: space-between;
+  }
+}
+
+/* ============================================
+   HEADER INPUT SEARCH
+   ============================================ */
+._inpt1 {
+  background: var(--bg3);
+  border: 1px solid var(--bg3);
+  border-radius: 32px;
+  width: 424px;
+  height: 40px;
+  padding: 7px 16px 7px 47px;
+  font-size: 16px;
+  color: var(--color);
+  transition: border 0.2s;
+}
+._inpt1:hover,
+._inpt1:focus {
+  border: 1px solid var(--color5);
+  outline: none;
+}
+._inpt1::placeholder {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.25);
+}
+
+/* ============================================
+   BTN PRIMARY
+   ============================================ */
+._btn1 {
+  background: var(--color5);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 22px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+._btn1:hover {
+  background: #377dff;
+}
+
+/* ============================================
+   LAYOUT MAIN WRAPPER
+   ============================================ */
+._layout_main_wrapper {
+  min-height: 100vh;
+}
+
+/* ============================================
+   STORY CAROUSEL (desktop)
+   ============================================ */
+/* Story section outer card — NO overflow:hidden so the nav arrows stay visible */
+._feed_inner_ppl_card {
+  position: relative;
+  background: var(--bg2);
+  border-radius: 12px;
+  padding: 10px 8px;
+  box-shadow: var(--b-shadow4);
+}
+
+/* Clip only the scrolling track, not the whole card */
+._story_carousel_overflow {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 10px;
+}
+._story_carousel_track {
+  display: flex;
+  flex-wrap: nowrap;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+._story_item {
+  flex: 0 0 25%;
+  width: 25%;
+  padding: 0 4px;
+  box-sizing: border-box;
+}
+._story_arrow_left {
+  right: auto !important;
+  left: -5px !important;
+}
+
+/* ── Story images fill the card ── */
+._story_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── "Your Story" card ── */
+._feed_inner_profile_story {
+  position: relative;
+  height: 170px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+._feed_inner_profile_story:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* Image layer fills the card */
+._feed_inner_profile_story_image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+/* Dark overlay so text/button are readable */
+._feed_inner_profile_story_image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+/* "+" circle button centered at the bottom area */
+._feed_inner_story_btn {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+._feed_inner_story_btn_link {
+  background: var(--color5);
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* ── Public story cards ── */
+._feed_inner_public_story {
+  position: relative;
+  height: 170px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+._feed_inner_public_story:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+._feed_inner_public_story_image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+/* Gradient overlay — darkens the bottom half for the name */
+._feed_inner_public_story_image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.04) 30%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  z-index: 2;
+}
+
+/* Avatar ring — top-left corner of public story */
+._story_card_avatar_wrap {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+._story_card_avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color5);
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Name label pinned to the bottom of each story card */
+._feed_inner_ppl_card_area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 20px 7px 9px;
+}
+._feed_inner_ppl_card_area_link_txt {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff !important;
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+._feed_inner_ppl_card_area_txt {
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff !important;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================
+   POST COMPOSER – force flex layout fixes
+   ============================================ */
+._feed_inner_text_area_box {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px;
+  padding: 0 0 12px 0;
+}
+._feed_inner_text_area_box_image {
+  flex: 0 0 40px;
+  padding-top: 4px;
+}
+._feed_inner_text_area_box_form {
+  flex: 1;
+  position: relative;
+}
+._feed_textarea_label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+  color: var(--color7);
+  font-size: 15px;
+  padding: 8px !important;
+  height: auto !important;
+  pointer-events: none;
+  /* Override Bootstrap form-floating transform so label stays in place */
+  transform: none !important;
+  opacity: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.2s ease;
+}
+/* Hide label when textarea is focused or has content */
+._feed_inner_text_area_box_form .form-control:focus ~ ._feed_textarea_label,
+._feed_inner_text_area_box_form
+  .form-control:not(:placeholder-shown)
+  ~ ._feed_textarea_label {
+  opacity: 0 !important;
+  transform: none !important;
+}
+._feed_inner_text_area_box_form textarea._textarea {
+  background: transparent;
+  resize: none;
+  min-height: 80px;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-size: 15px;
+  color: var(--color);
+  padding: 8px !important;
+  width: 100%;
+}
+._feed_inner_text_area_bottom {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 15px !important;
+  background: rgba(24, 144, 255, 0.05) !important;
+  border-radius: 0 0 6px 6px !important;
+  height: 64px !important;
+  margin: 0 !important;
+}
+._feed_inner_text_area_item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px;
+}
+._feed_common {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px;
+  padding: 0 8px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+._feed_common path {
+  transition: fill 0.2s;
+}
+._feed_common:hover path {
+  fill: var(--color5);
+}
+._feed_inner_text_area_bottom_photo_link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--color7);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0 2px;
+  white-space: nowrap;
+}
+._feed_inner_text_area_bottom_photo_link:hover {
+  color: var(--color5);
+}
+._feed_inner_text_area_btn {
+  flex-shrink: 0;
+}
+._feed_inner_text_area_btn_link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+  background: var(--color5) !important;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+._feed_inner_text_area_btn_link:hover {
+  background: #377dff !important;
+}
+._feed_inner_text_area_btn_link span {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+._mar_img {
+  margin: 0 !important;
+}
+
+/* ============================================
+   REACTION ROW – force flex layout
+   ============================================ */
+._feed_inner_timeline_reaction {
+  display: flex !important;
+  align-items: stretch !important;
+  background: #fbfcfd;
+  padding: 8px !important;
+  gap: 2px;
+}
+._feed_reaction {
+  flex: 1 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 44px !important;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0 8px;
+}
+._feed_reaction:hover {
+  background: #e4f1fd !important;
+}
+._feed_reaction_active {
+  background: #e4f1fd !important;
+}
+._feed_inner_timeline_reaction_link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color6);
+  line-height: 1;
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+._feed_inner_timeline_reaction_link span {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px;
+}
+._reaction_svg path {
+  transition: stroke 0.2s;
+}
+._feed_reaction:hover ._reaction_svg path {
+  stroke: var(--color5);
+}
+
+/* ============================================
+   COMMENT BOX – flex layout
+   ============================================ */
+._feed_inner_comment_box {
+  background: #f6f6f6;
+  border-radius: 18px;
+  padding: 4px 10px;
+}
+._feed_inner_comment_box_form {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+._feed_inner_comment_box_content {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 !important;
+  gap: 8px;
+  min-width: 0;
+}
+._feed_inner_comment_box_content_image {
+  flex-shrink: 0;
+}
+._comment_img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+._feed_inner_comment_box_content_txt {
+  flex: 1;
+  min-width: 0;
+}
+._comment_textarea {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  resize: none !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 8px !important;
+  font-size: 14px;
+  color: var(--color);
+  width: 100%;
+}
+._comment_textarea:focus {
+  box-shadow: none !important;
+  background: transparent !important;
+  outline: none;
+}
+._feed_inner_comment_box_icon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+._feed_inner_comment_box_icon_btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================
+   REACTION TOTALS ROW
+   ============================================ */
+._feed_inner_timeline_total_reacts {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+._feed_inner_timeline_total_reacts_image {
+  display: flex !important;
+  align-items: center !important;
+}
+._feed_inner_timeline_total_reacts_txt {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px;
+}
+
+/* ============================================
+   NAV PROFILE IMAGE
+   ============================================ */
+._nav_profile_img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+._nav_drop_img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+._nav_drop_info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+._nav_drop_info span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ebf2ff;
+  flex-shrink: 0;
+}
+._nav_drop_btn_link {
+  background: transparent;
+  border: none;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* ============================================
+   DARK MODE – all component overrides
+   (mirrors original HTML main.css dark rules)
+   ============================================ */
+
+/* Layout */
+body._dark_wrapper ._main_layout {
+  background: var(--bg6);
+}
+body._dark_wrapper ._header_nav {
+  background: var(--bg5);
+}
+body._dark_wrapper ._header_mobile_menu {
+  background: var(--bg5);
+}
+
+/* Nav items */
+body._dark_wrapper ._header_nav_link svg path {
+  fill: rgba(255, 255, 255, 0.6);
+  fill-opacity: 1;
+}
+body._dark_wrapper ._header_nav_link svg ._home_active {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-opacity: 1;
+}
+body._dark_wrapper ._header_nav_link_active svg path {
+  fill: var(--color5);
+}
+body._dark_wrapper ._header_nav_link_active svg ._home_active {
+  stroke: var(--color5);
+}
+body._dark_wrapper ._header_nav_link:hover svg path {
+  fill: var(--color5);
+}
+body._dark_wrapper ._counting {
+  border-color: var(--bg5);
+}
+body._dark_wrapper ._header_nav_para {
+  color: #e0e0e0 !important;
+}
+body._dark_wrapper ._header_nav_dropdown_btn svg path {
+  fill: #e0e0e0;
+}
+
+/* Search input */
+body._dark_wrapper ._inpt1 {
+  background: var(--bg6) !important;
+  border-color: var(--bg6) !important;
+  color: #e0e0e0 !important;
+}
+body._dark_wrapper ._inpt1::placeholder {
+  color: #8c8f95 !important;
+}
+body._dark_wrapper ._header_form_grp svg circle,
+body._dark_wrapper ._header_form_grp svg path {
+  stroke: #8c8f95;
+}
+
+/* Profile dropdown */
+body._dark_wrapper ._nav_profile_dropdown {
+  background: var(--bg6);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+body._dark_wrapper ._nav_dropdown_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._nav_dropdown_link {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._nav_dropdown_link:hover {
+  color: var(--color5);
+}
+body._dark_wrapper ._nav_drop_info span {
+  background: rgba(24, 144, 255, 0.15);
+}
+
+/* Notification dropdown */
+body._dark_wrapper ._notification_dropdown {
+  background: var(--bg6);
+}
+body._dark_wrapper ._notifications_content_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._notification_para {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._notification_para span {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._nitification_time span {
+  color: var(--color5);
+}
+
+/* Feed areas */
+body._dark_wrapper ._feed_inner_area {
+  background: var(--bg5);
+}
+body._dark_wrapper ._title5 {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._left_inner_area_explore_link {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._left_inner_area_suggest_info_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._left_inner_area_suggest_info_para {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._info_link {
+  border-color: var(--color5);
+  background: transparent;
+  color: #e0e0e0;
+}
+body._dark_wrapper ._left_inner_event_card {
+  background: var(--bg6);
+}
+body._dark_wrapper ._left_inner_event_card_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._left_iner_event_bottom_link {
+  border-color: var(--color5);
+  background: transparent;
+  color: var(--color5);
+}
+body._dark_wrapper ._left_inner_area_explore_link_txt {
+  border-color: var(--color8);
+  color: var(--color8);
+}
+
+/* Right sidebar */
+body._dark_wrapper ._right_inner_area_info_box_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._right_inner_area_info_box_para {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._right_info_btn_link {
+  border-color: var(--color5);
+  color: #e0e0e0;
+}
+body._dark_wrapper ._right_info_btn_link_active {
+  background: var(--color5);
+  color: #fff !important;
+}
+body._dark_wrapper ._feed_right_inner_area_card_ppl_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._feed_right_inner_area_card_ppl_para {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._feed_right_inner_area_card_ppl_side span {
+  color: #7e8690;
+}
+body._dark_wrapper ._feed_right_inner_area_card_ppl:hover {
+  background: var(--bg6);
+}
+body._dark_wrapper ._feed_right_inner_area_card_form_inpt {
+  background: var(--bg6) !important;
+  border-color: var(--bg6) !important;
+  color: #e0e0e0 !important;
+}
+
+/* Post composer */
+body._dark_wrapper ._feed_inner_text_area {
+  background: var(--bg5);
+}
+body._dark_wrapper ._feed_inner_text_area_box_form textarea {
+  background: transparent;
+  color: #e0e0e0;
+}
+body._dark_wrapper ._feed_textarea_label {
+  color: #8c8f95;
+}
+body._dark_wrapper ._feed_inner_text_area_bottom {
+  background: rgba(24, 144, 255, 0.08) !important;
+}
+body._dark_wrapper ._feed_inner_text_area_bottom_photo_link {
+  color: #a0a8b8;
+}
+
+/* Post cards */
+body._dark_wrapper ._feed_inner_timeline_post_area {
+  background: var(--bg5);
+}
+body._dark_wrapper ._feed_inner_timeline_post_box_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._feed_inner_timeline_post_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._feed_inner_timeline_post_box_para {
+  color: rgba(255, 255, 255, 0.4);
+}
+body._dark_wrapper ._feed_inner_timeline_post_box_para a {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Reactions */
+body._dark_wrapper ._feed_inner_timeline_reaction {
+  background: #11263c !important;
+}
+body._dark_wrapper ._feed_reaction_active {
+  background: #123150 !important;
+}
+body._dark_wrapper ._feed_reaction {
+  border-radius: 6px;
+}
+body._dark_wrapper ._feed_inner_timeline_reaction_link {
+  color: #e0e0e0 !important;
+}
+body._dark_wrapper ._feed_reaction:hover {
+  background: #1a3a60 !important;
+}
+body._dark_wrapper ._reaction_svg path {
+  stroke: rgba(255, 255, 255, 0.7);
+}
+body._dark_wrapper ._feed_reaction:hover ._reaction_svg path {
+  stroke: var(--color5);
+}
+
+/* Reaction totals */
+body._dark_wrapper ._feed_inner_timeline_total_reacts_para1 {
+  color: rgba(255, 255, 255, 0.6);
+}
+body._dark_wrapper ._feed_inner_timeline_total_reacts_para1 a {
+  color: rgba(255, 255, 255, 0.5);
+}
+body._dark_wrapper ._feed_inner_timeline_total_reacts_para1 span {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._feed_inner_timeline_total_reacts_para2 {
+  color: rgba(255, 255, 255, 0.6);
+}
+body._dark_wrapper ._feed_inner_timeline_total_reacts_para2 span {
+  color: #e0e0e0;
+}
+
+/* Comment box */
+body._dark_wrapper ._feed_inner_comment_box {
+  background: var(--bg6);
+}
+body._dark_wrapper ._comment_textarea {
+  color: #e0e0e0 !important;
+}
+body._dark_wrapper ._comment_details {
+  background: var(--bg6);
+}
+body._dark_wrapper ._comment_name_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._comment_status_text {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._total_reactions {
+  background: var(--bg5);
+}
+body._dark_wrapper ._total {
+  color: #e0e0e0 !important;
+}
+body._dark_wrapper ._comment_reply_list li span {
+  color: var(--color5);
+}
+body._dark_wrapper ._comment_reply_list li ._time_link {
+  color: var(--color7);
+}
+body._dark_wrapper ._previous_comment_txt {
+  color: var(--color5);
+}
+
+/* Timeline dropdown */
+body._dark_wrapper ._feed_timeline_dropdown {
+  background: var(--bg6);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+body._dark_wrapper ._feed_timeline_dropdown_link {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._feed_timeline_dropdown_link:hover {
+  color: var(--color5);
+}
+
+/* Layout switcher */
+body._dark_wrapper ._layout_swithing_btn {
+  left: calc(100% - 28px);
+}
+body._dark_wrapper ._layout_swithing_btn_round {
+  background: var(--bg6);
+}
+body._dark_wrapper ._layout_change_btn_ic1 {
+  opacity: 0;
+  visibility: hidden;
+}
+body._dark_wrapper ._layout_change_btn_ic2 {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Mobile nav dark */
+body._dark_wrapper ._mobile_navigation_bottom_wrapper {
+  background: var(--bg5);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body._dark_wrapper ._mobile_navigation_bottom_link {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._mobile_navigation_bottom_link svg path,
+body._dark_wrapper ._mobile_navigation_bottom_link svg ._dark_svg {
+  fill: rgba(255, 255, 255, 0.55);
+}
+body._dark_wrapper ._mobile_navigation_bottom_link_active svg path {
+  fill: var(--color5);
+}
+
+/* ============================================
+   POST COMPOSER ICONS – dark mode
+   ============================================ */
+body._dark_wrapper ._feed_inner_text_area_bottom_photo_link svg path {
+  fill: rgba(255, 255, 255, 0.45);
+}
+body._dark_wrapper
+  ._feed_common:hover
+  ._feed_inner_text_area_bottom_photo_link
+  svg
+  path,
+body._dark_wrapper ._feed_inner_text_area_bottom_photo_link:hover svg path {
+  fill: var(--color5);
+}
+body._dark_wrapper ._feed_textarea_label {
+  color: rgba(255, 255, 255, 0.35);
+}
+body._dark_wrapper ._feed_textarea_label svg path {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+/* ============================================
+   STORY CARDS – dark mode
+   ============================================ */
+body._dark_wrapper ._feed_inner_story_btn_link {
+  border-color: var(--bg6);
+}
+body._dark_wrapper ._feed_inner_ppl_card_area_link_txt {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._feed_inner_ppl_card_area_txt {
+  color: #e0e0e0;
+}
+
+/* ============================================
+   NOTIFICATION DROPDOWN – dark mode
+   ============================================ */
+body._dark_wrapper ._notification_dropdown {
+  background: var(--bg6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+body._dark_wrapper ._notifications_content_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._notifications_drop_box {
+  background: var(--bg6);
+}
+body._dark_wrapper ._notifications_btn_link {
+  background: var(--color5);
+  color: #fff;
+}
+body._dark_wrapper ._notifications_btn_link1 {
+  color: #a0a8b8;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+body._dark_wrapper ._notification_box {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+body._dark_wrapper ._notification_para {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._notification_para ._notify_txt_link {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._nitification_time span {
+  color: var(--color5);
+}
+body._dark_wrapper ._notification_box_right_link svg circle {
+  fill: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   PROFILE DROPDOWN – dark mode extra
+   ============================================ */
+body._dark_wrapper ._nav_drop_profile {
+  color: var(--color5);
+}
+body._dark_wrapper ._nav_profile_dropdown hr {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body._dark_wrapper ._nav_drop_btn_link svg path {
+  fill: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================
+   SIDEBAR EVENTS – dark mode
+   ============================================ */
+body._dark_wrapper ._left_inner_event_link {
+  color: var(--color5);
+}
+body._dark_wrapper ._left_inner_event_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._left_inner_card_date_para,
+body._dark_wrapper ._left_inner_card_date_para1 {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._left_iner_event_bottom {
+  color: #a0a8b8;
+}
+
+/* ============================================
+   RIGHT SIDEBAR EXTRAS – dark mode
+   ============================================ */
+body._dark_wrapper ._feed_right_inner_area_card_content_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._feed_right_inner_area_card_content_txt_link {
+  color: var(--color5);
+}
+body._dark_wrapper ._right_inner_area_info_content_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._right_inner_area_info_content_txt_link {
+  color: var(--color5);
+}
+body._dark_wrapper ._underline {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   REACTION TOTALS – dark mode extras
+   ============================================ */
+body._dark_wrapper ._feed_inner_timeline_total_reacts_para {
+  color: #e0e0e0;
+}
+
+/* ============================================
+   LAYOUT SWITCHER BUTTON – dark mode
+   ============================================ */
+body._dark_wrapper ._layout_swithing_btn_link {
+  background: var(--bg6);
+  box-shadow: 0 4px 13px rgba(24, 144, 255, 0.1);
+}
+
+/* ============================================
+   REACTION EMOJI HOVER PICKER
+   ============================================ */
+._reaction_picker_wrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+._reaction_picker_popup {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 70%;
+  transform: translateX(-50%) scale(0.85);
+  background: #fff;
+  border-radius: 40px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 2px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  white-space: nowrap;
+  z-index: 500;
+}
+ ._reaction_picker_popup::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+}
+._reaction_picker_popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: #fff;
+}
+._reaction_picker_wrap:hover ._reaction_picker_popup {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) scale(1);
+}
+
+._feed_inner_timeline_reaction {
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+._reaction_emoji_btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.15s ease;
+  border-radius: 50%;
+}
+._reaction_emoji_btn:hover {
+  transform: scale(1.35) translateY(-5px);
+}
+._r_emoji {
+  font-size: 26px;
+  line-height: 1;
+  display: block;
+}
+._r_label {
+  font-size: 10px;
+  color: #555;
+  font-weight: 500;
+  display: block;
+}
+
+/* Small picker for comments */
+._reaction_picker_wrap_sm ._reaction_picker_popup {
+  padding: 6px 10px;
+  gap: 1px;
+}
+._reaction_emoji_btn_sm ._r_emoji {
+  font-size: 20px;
+}
+._reaction_picker_wrap_sm ._reaction_picker_popup::after {
+  border-top-color: #fff;
+}
+
+/* Comment action buttons */
+._comment_action_btn {
+  cursor: pointer;
+  color: var(--color7);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+._comment_action_btn:hover {
+  color: var(--color5);
+}
+
+/* Reply box */
+._reply_box {
+  margin-top: 8px !important;
+  margin-left: 0 !important;
+}
+._reply_input_wrap {
+  position: relative;
+}
+._reply_mention {
+  display: inline-block;
+  color: var(--color5);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  padding: 2px 6px;
+  background: rgba(24, 144, 255, 0.1);
+  border-radius: 4px;
+}
+._reply_close_btn {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+._reply_close_btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #555;
+}
+
+/* Dark mode – reaction picker */
+body._dark_wrapper ._reaction_picker_popup {
+  background: var(--bg5);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+body._dark_wrapper ._reaction_picker_popup::after {
+  border-top-color: var(--bg5);
+}
+body._dark_wrapper ._reaction_picker_wrap_sm ._reaction_picker_popup::after {
+  border-top-color: var(--bg5);
+}
+body._dark_wrapper ._r_label {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._comment_action_btn {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._reply_mention {
+  background: rgba(24, 144, 255, 0.15);
+}
+
+/* ============================================
+   FRIENDS PAGE
+   ============================================ */
+._friends_tab_btn {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+._friends_tab_active {
+  color: var(--color5) !important;
+}
+._friends_tab_active svg {
+  stroke: var(--color5) !important;
+}
+._friends_count_badge {
+  margin-left: auto;
+  background: var(--color5);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 1px 7px;
+  min-width: 22px;
+  text-align: center;
+}
+._friends_section_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+._friend_card {
+  background: var(--bg2);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+._friend_card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+._friend_card_img_wrap {
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+}
+._friend_card_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+._friend_card_info {
+  padding: 12px 14px 6px;
+}
+._friend_card_name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color);
+  margin-bottom: 2px;
+}
+._friend_card_role {
+  font-size: 12px;
+  color: var(--color7);
+  margin-bottom: 4px;
+}
+._friend_card_mutuals {
+  font-size: 12px;
+  color: var(--color7);
+  margin-bottom: 10px;
+}
+._friend_card_actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+._friend_card_accepted {
+  color: #0acf83;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px 12px;
+}
+._friend_card_declined {
+  color: var(--color7);
+  font-size: 13px;
+  padding: 6px 14px 12px;
+}
+._friend_btn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s;
+}
+._friend_btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+._friend_btn_accept {
+  background: var(--color5);
+  color: #fff;
+}
+._friend_btn_accept:hover:not(:disabled) {
+  opacity: 0.88;
+}
+._friend_btn_decline {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color);
+}
+._friend_btn_decline:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+._friend_btn_msg {
+  background: rgba(24, 144, 255, 0.1);
+  color: var(--color5);
+}
+._friend_btn_msg:hover {
+  background: rgba(24, 144, 255, 0.18);
+}
+
+/* All friends list */
+._friend_list_item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+._friend_list_item:last-child {
+  border-bottom: none;
+}
+._friend_list_avatar_wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+._friend_list_avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+._online_dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0acf83;
+  border: 2px solid #fff;
+}
+._friend_list_info {
+  flex: 1;
+  min-width: 0;
+}
+._friend_list_name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color);
+  margin-bottom: 2px;
+}
+._friend_list_role {
+  font-size: 12px;
+  color: var(--color7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._friend_list_actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Dark mode friends */
+body._dark_wrapper ._friend_card {
+  background: var(--bg5);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+body._dark_wrapper ._friend_card_name {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._friend_btn_decline {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e0e0;
+}
+body._dark_wrapper ._friend_btn_decline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+body._dark_wrapper ._friend_list_item {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+body._dark_wrapper ._online_dot {
+  border-color: var(--bg5);
+}
+body._dark_wrapper ._friends_count_badge {
+  background: var(--color5);
+}
+
+/* ============================================
+   PROFILE PAGE – scroll wrapper
+   ============================================ */
+._profile_page_scroll {
+  height: calc(100vh - 62px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 40px;
+}
+._profile_page_scroll::-webkit-scrollbar {
+  width: 4px;
+}
+._profile_page_scroll::-webkit-scrollbar-thumb {
+  background: rgba(108, 126, 147, 0.25);
+  border-radius: 4px;
+}
+
+/* ============================================
+   PROFILE PAGE – header card
+   ============================================ */
+._profile_header {
+  overflow: visible;
+  margin-top: 0;
+}
+._profile_cover {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+._cover_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+._profile_cover:hover ._cover_img {
+  transform: scale(1.01);
+}
+
+/* Info row — sits below the cover, avatar overlapping it */
+._profile_info_row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 0 24px 16px;
+  flex-wrap: wrap;
+  margin-top: -50px;
+  position: relative;
+}
+
+/* Avatar edit wrap */
+._profile_avatar_edit_wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+._profile_avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--bg2);
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+}
+._profile_avatar_cam_btn {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e4e6ea;
+  border: 2.5px solid var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 2;
+}
+._profile_avatar_cam_btn:hover {
+  background: #ccd0d5;
+}
+body._dark_wrapper ._profile_avatar_cam_btn {
+  background: #4a4f5a;
+  border-color: var(--bg5);
+}
+
+/* Info text */
+._profile_info_txt {
+  flex: 1;
+  min-width: 160px;
+  padding-bottom: 2px;
+}
+._profile_name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color);
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+._profile_bio {
+  font-size: 13px;
+  color: var(--color7);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+._profile_stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+._profile_stat {
+  font-size: 13px;
+  color: var(--color7);
+}
+._profile_stat strong {
+  color: var(--color);
+  font-weight: 700;
+  margin-right: 3px;
+}
+
+/* Action buttons */
+._profile_action_btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-bottom: 2px;
+}
+._profile_action_btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition:
+    background 0.18s,
+    opacity 0.18s;
+  white-space: nowrap;
+}
+._profile_btn_msg {
+  background: rgba(24, 144, 255, 0.1);
+  color: var(--color5);
+}
+._profile_btn_follow {
+  background: var(--color5);
+  color: #fff;
+}
+._profile_btn_following {
+  background: rgba(24, 144, 255, 0.12);
+  color: var(--color5);
+}
+._profile_btn_more {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color7);
+  padding: 8px 12px;
+}
+
+/* Tabs */
+._profile_tabs {
+  display: flex;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+._profile_tabs::-webkit-scrollbar {
+  display: none;
+}
+._profile_tab_btn {
+  background: none;
+  border: none;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color7);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+  white-space: nowrap;
+}
+._profile_tab_btn:hover {
+  color: var(--color5);
+}
+._profile_tab_active {
+  color: var(--color5) !important;
+  border-bottom-color: var(--color5) !important;
+}
+
+/* About tab */
+._about_row {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+}
+._about_row:last-child {
+  border-bottom: none;
+}
+._about_label {
+  color: var(--color7);
+  min-width: 110px;
+  font-weight: 500;
+}
+._about_value {
+  color: var(--color);
+}
+
+/* Intro section */
+._intro_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--color7);
+  margin-bottom: 10px;
+}
+
+/* Profile friends grid */
+._profile_friend_card {
+  background: var(--bg2);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 10px;
+}
+._profile_friend_img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  display: block;
+}
+._profile_friend_name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color);
+  padding: 6px 4px 2px;
+}
+._profile_friend_role {
+  font-size: 11px;
+  color: var(--color7);
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._profile_mini_friend {
+  text-align: center;
+}
+._profile_mini_friend_img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 4px;
+}
+._profile_mini_friend_name {
+  font-size: 11px;
+  color: var(--color7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Photos grid */
+._profile_photo_item {
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+._profile_photo_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s;
+}
+._profile_photo_item:hover ._profile_photo_img {
+  transform: scale(1.05);
+}
+
+/* Shared post badge */
+._shared_badge {
+  color: var(--color5);
+  font-size: 11px;
+}
+
+/* Dark mode profile */
+body._dark_wrapper ._profile_header {
+  background: var(--bg5);
+}
+body._dark_wrapper ._profile_avatar {
+  border-color: var(--bg5);
+}
+body._dark_wrapper ._profile_name {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._profile_bio {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._profile_stat {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._profile_stat strong {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._profile_tabs {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+body._dark_wrapper ._profile_btn_more {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a0a8b8;
+}
+body._dark_wrapper ._about_row {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+body._dark_wrapper ._about_value {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._profile_friend_card {
+  background: var(--bg6);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+body._dark_wrapper ._profile_friend_name {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._profile_friend_role {
+  color: #a0a8b8;
+}
+body._dark_wrapper ._intro_row span {
+  color: #a0a8b8;
+}
+
+/* ============================================
+   SAVED PAGE
+   ============================================ */
+._unsave_btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+._unsave_btn:hover {
+  background: rgba(24, 144, 255, 0.1);
+}
+._collection_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+._collection_item:last-child {
+  border-bottom: none;
+}
+._collection_name {
+  font-size: 14px;
+  color: var(--color);
+  font-weight: 500;
+}
+._collection_item:hover ._collection_name {
+  color: var(--color5);
+}
+._collection_add_btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 9px;
+  border: 2px dashed rgba(24, 144, 255, 0.35);
+  background: none;
+  border-radius: 8px;
+  color: var(--color5);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+._collection_add_btn:hover {
+  border-color: var(--color5);
+  background: rgba(24, 144, 255, 0.05);
+}
+
+/* Dark mode saved */
+body._dark_wrapper ._collection_item {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+body._dark_wrapper ._collection_name {
+  color: #e0e0e0;
+}
+
+/* ============================================
+   STORY VIEWER MODAL
+   ============================================ */
+._story_viewer_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+._story_viewer_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-height: 100%;
+}
+._story_viewer_box {
+  position: relative;
+  width: 400px;
+  max-width: calc(100vw - 120px);
+  height: min(calc(100vh - 60px), 720px);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+  flex-shrink: 0;
+}
+._story_progress_bar_row {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 10;
+}
+._story_progress_track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  overflow: hidden;
+}
+._story_progress_fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: width 0.05s linear;
+}
+._story_viewer_header {
+  position: absolute;
+  top: 24px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+._story_viewer_user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+._story_viewer_avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+}
+._story_viewer_name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+._story_viewer_time {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  margin-left: 6px;
+}
+._story_viewer_close {
+  background: rgba(0, 0, 0, 0.45);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+._story_viewer_close:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+._story_viewer_img_wrap {
+  width: 100%;
+  height: 100%;
+}
+._story_viewer_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+._story_nav_btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+._story_nav_btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+._story_nav_btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   REACTION MODAL
+   ============================================ */
+._react_modal_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+._react_modal_box {
+  background: var(--bg2);
+  border-radius: 12px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: 70vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+._react_modal_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--bcolor2);
+}
+._react_modal_title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color);
+  margin: 0;
+}
+._react_modal_close {
+  background: rgba(0, 0, 0, 0.07);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+._react_modal_close:hover {
+  background: rgba(0, 0, 0, 0.13);
+}
+._react_modal_tabs {
+  display: flex;
+  padding: 8px 16px 0;
+  border-bottom: 1px solid var(--bcolor2);
+  gap: 4px;
+}
+._react_tab_btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color7);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+  white-space: nowrap;
+}
+._react_tab_btn:hover {
+  color: var(--color5);
+}
+._react_tab_btn.active {
+  color: var(--color5);
+  border-bottom-color: var(--color5);
+}
+._react_modal_list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 0;
+}
+._react_modal_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  transition: background 0.15s;
+}
+._react_modal_row:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+._react_modal_avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+._react_modal_name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color);
+}
+._react_modal_emoji {
+  font-size: 22px;
+}
+
+/* Dark mode reaction modal */
+body._dark_wrapper ._react_modal_box {
+  background: var(--bg5);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+body._dark_wrapper ._react_modal_header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+body._dark_wrapper ._react_modal_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._react_modal_tabs {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+body._dark_wrapper ._react_modal_close {
+  background: rgba(255, 255, 255, 0.08);
+}
+body._dark_wrapper ._react_modal_close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+body._dark_wrapper ._react_modal_row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+body._dark_wrapper ._react_modal_name {
+  color: #e0e0e0;
+}
+
+/* ============================================
+   PROFILE PAGE – EDIT ENHANCEMENTS
+   ============================================ */
+
+/* Cover with edit button */
+._profile_cover {
+  position: relative;
+}
+._profile_cover_edit_btn {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  backdrop-filter: blur(4px);
+}
+._profile_cover_edit_btn:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Avatar with camera button */
+._profile_avatar_edit_wrap {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+}
+._profile_avatar_cam_btn {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e4e6ea;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+._profile_avatar_cam_btn:hover {
+  background: #ccd0d5;
+}
+body._dark_wrapper ._profile_avatar_cam_btn {
+  background: #4a4f5a;
+  border-color: var(--bg5);
+}
+
+/* Edit Profile button */
+._profile_btn_edit {
+  background: #e4e6ea;
+  color: var(--color);
+}
+._profile_btn_edit:hover {
+  background: #ccd0d5;
+  opacity: 1;
+}
+body._dark_wrapper ._profile_btn_edit {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+body._dark_wrapper ._profile_btn_edit:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Edit Profile Modal */
+._edit_profile_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+._edit_profile_modal {
+  background: var(--bg2);
+  border-radius: 12px;
+  width: 520px;
+  max-width: calc(100vw - 32px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+._edit_profile_modal_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--bcolor2);
+  position: sticky;
+  top: 0;
+  background: var(--bg2);
+  z-index: 1;
+}
+._edit_profile_modal_title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color);
+  margin: 0;
+}
+._edit_modal_close_btn {
+  background: rgba(0, 0, 0, 0.07);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+._edit_modal_close_btn:hover {
+  background: rgba(0, 0, 0, 0.13);
+}
+._edit_profile_modal_body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+._edit_field_group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+._edit_field_label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color7);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+._edit_field_input {
+  background: var(--bg3);
+  border: 1.5px solid var(--bcolor2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--color);
+  width: 100%;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+._edit_field_input:focus {
+  outline: none;
+  border-color: var(--color5);
+  background: var(--bg2);
+}
+._edit_field_textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+._edit_profile_modal_footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--bcolor2);
+  position: sticky;
+  bottom: 0;
+  background: var(--bg2);
+}
+._edit_cancel_btn {
+  background: rgba(0, 0, 0, 0.06);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+._edit_cancel_btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+._edit_save_btn {
+  background: var(--color5);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+._edit_save_btn:hover {
+  background: #377dff;
+}
+
+/* Dark mode edit modal */
+body._dark_wrapper ._edit_profile_modal {
+  background: var(--bg5);
+}
+body._dark_wrapper ._edit_profile_modal_header {
+  background: var(--bg5);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+body._dark_wrapper ._edit_profile_modal_title {
+  color: #e0e0e0;
+}
+body._dark_wrapper ._edit_modal_close_btn {
+  background: rgba(255, 255, 255, 0.08);
+}
+body._dark_wrapper ._edit_modal_close_btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+body._dark_wrapper ._edit_field_input {
+  background: var(--bg6);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+body._dark_wrapper ._edit_field_input:focus {
+  background: var(--bg6);
+  border-color: var(--color5);
+}
+body._dark_wrapper ._edit_profile_modal_footer {
+  background: var(--bg5);
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+body._dark_wrapper ._edit_cancel_btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e0e0;
+}
+body._dark_wrapper ._edit_cancel_btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Intro edit button */
+._intro_edit_btn {
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color7);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+._intro_edit_btn:hover {
+  background: rgba(24, 144, 255, 0.08);
+  color: var(--color5);
+}
+body._dark_wrapper ._intro_edit_btn {
+  background: rgba(255, 255, 255, 0.07);
+  color: #a0a8b8;
+}
+body._dark_wrapper ._intro_edit_btn:hover {
+  background: rgba(24, 144, 255, 0.15);
+  color: var(--color5);
+}
+
+/* About tab edit inline */
+._about_row_edit {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  align-items: center;
+}
+._about_edit_input {
+  flex: 1;
+  background: var(--bg3);
+  border: 1.5px solid var(--bcolor2);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--color);
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+._about_edit_input:focus {
+  outline: none;
+  border-color: var(--color5);
+  background: var(--bg2);
+}
+body._dark_wrapper ._about_edit_input {
+  background: var(--bg6);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+/* Profile page post composer section */
+._profile_composer_wrap {
+  background: var(--bg2);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: var(--b-shadow4);
+}
+body._dark_wrapper ._profile_composer_wrap {
+  background: var(--bg5);
+}
+
+/* View as button */
+._profile_btn_view_as {
+  background: #e4e6ea;
+  color: var(--color);
+}
+._profile_btn_view_as:hover {
+  background: #ccd0d5;
+  opacity: 1;
+}
+body._dark_wrapper ._profile_btn_view_as {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+/* File input hidden */
+._hidden_file_input {
+  display: none;
+}
